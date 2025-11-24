@@ -1,17 +1,25 @@
+// routes/userRoutes.js
 import express from "express";
 import {
     getUsers,
     createUser,
     updateUser,
-    deleteUser
+    deleteUser,
+    getMyProfile,
 } from "../controllers/userController.js";
+import auth from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// Basic CRUD route setup
-router.get("/", getUsers);       // READ
-router.post("/", createUser);    // CREATE
-router.put("/:id", updateUser);  // UPDATE (placeholder)
-router.delete("/:id", deleteUser); // DELETE (placeholder)
+
+router.get("/me", auth, getMyProfile);
+router.get("/", auth, getUsers);
+router.post("/", createUser);
+router.put("/:id", auth, updateUser);
+router.delete("/:id", auth, deleteUser);
 
 export default router;
+
+
+
+
